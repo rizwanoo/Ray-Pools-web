@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --deep-ocean: #073b63;
+  --royal-pool: #087fc0;
+  --aqua-cyan: #29c9d3;
+  --turquoise: #48d8cf;
+  --soft-sand: #efe4d2;
+  --ice-blue: #e7f5fb;
+  --warm-ivory: #fafaf5;
+  --deep-slate: #263a49;
+  --pure-white: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--warm-ivory);
+    color: var(--deep-slate);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--warm-ivory);
+    color: var(--deep-slate);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+    text-wrap: balance;
+  }
+}
+
+/* Editorial Borderless CTA with Animated Underline */
+.rp-cta-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  padding: 0.35rem 0;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rp-cta-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rp-cta-link:hover::after,
+.rp-cta-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.rp-cta-link .rp-arrow {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rp-cta-link:hover .rp-arrow,
+.rp-cta-link:focus-visible .rp-arrow {
+  transform: translateX(5px);
+}
+
+/* Water shimmer ambient motion (compositor-only, GPU-friendly) */
+@keyframes waterDrift {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1.02);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(2%, -1.5%, 0) scale(1.05);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-2%, 0, 0) scale(1.02);
+    opacity: 0.45;
+  }
+}
+
+.rp-water-ambient {
+  animation: waterDrift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Horizontal image marquee/sequence subtle scroll track */
+.rp-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.rp-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--aqua-cyan);
+  outline-offset: 3px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rp-water-ambient {
+    animation: none;
+  }
+  .rp-cta-link::after,
+  .rp-cta-link .rp-arrow {
+    transition: none;
+  }
+}
